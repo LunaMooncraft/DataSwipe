@@ -72,6 +72,22 @@ struct ContentView: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
+            Menu {
+                Picker("Order", selection: $library.order) {
+                    ForEach(PhotoLibrary.Order.allCases) { order in
+                        Text(order.title).tag(order)
+                    }
+                }
+                if library.order == .random {
+                    Button("Shuffle again", systemImage: "shuffle") {
+                        library.order = .random
+                    }
+                }
+            } label: {
+                Image(systemName: library.order == .random ? "shuffle" : "arrow.up.arrow.down")
+                    .font(.headline)
+                    .frame(width: 36, height: 36)
+            }
             Button {
                 confirmDelete = true
             } label: {

@@ -8,7 +8,7 @@ and the photos go to "Recently Deleted", where you can restore them for 30 days.
 
 ## What the app can do (version 0.1)
 
-- Access your photo library, newest photos first
+- Access your photo library, in random order by default (or newest/oldest first via the menu at the top)
 - Swipe or use the buttons to keep or delete
 - Undo button
 - Delete all marked photos at once

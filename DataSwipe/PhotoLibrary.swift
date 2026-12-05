@@ -8,6 +8,26 @@ import UIKit
 final class PhotoLibrary: ObservableObject {
     enum Access { case unknown, granted, denied }
 
+    enum Order: String, CaseIterable, Identifiable {
+        case random, newestFirst, oldestFirst
+        var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .random: "Random"
+            case .newestFirst: "Newest first"
+            case .oldestFirst: "Oldest first"
+            }
+        }
+    }
+
+    /// Order in which photos are shown. Saved so it is remembered between launches.
+    @Published var order: Order = Order(rawValue: UserDefaults.standard.string(forKey: "order") ?? "") ?? .random {
+        didSet {
+            UserDefaults.standard.set(order.rawValue, forKey: "order")
+            queue = sorted(queue)
+        }
+    }
+
     @Published private(set) var access: Access = .unknown
     /// Photos that still need to be reviewed (newest first).
     @Published private(set) var queue: [PHAsset] = []
@@ -42,7 +62,7 @@ final class PhotoLibrary: ObservableObject {
         assets.reserveCapacity(result.count)
         result.enumerateObjects { asset, _, _ in assets.append(asset) }
 
-        queue = assets
+        queue = sorted(assets)
         totalCount = assets.count
         toDelete = []
         keptCount = 0
@@ -100,6 +120,17 @@ final class PhotoLibrary: ObservableObject {
             ) { image, _ in
                 continuation.resume(returning: image)
             }
+        }
+    }
+
+    private func sorted(_ assets: [PHAsset]) -> [PHAsset] {
+        switch order {
+        case .random:
+            return assets.shuffled()
+        case .newestFirst:
+            return assets.sorted { ($0.creationDate ?? .distantPast) > ($1.creationDate ?? .distantPast) }
+        case .oldestFirst:
+            return assets.sorted { ($0.creationDate ?? .distantPast) < ($1.creationDate ?? .distantPast) }
         }
     }
 
