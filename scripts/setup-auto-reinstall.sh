@@ -23,7 +23,7 @@ fi
 case "$SCRIPT_DIR" in
   "$HOME/Desktop"*|"$HOME/Documents"*|"$HOME/Downloads"*)
     echo "Note: this folder is in Desktop, Documents or Downloads."
-    echo "macOS often blocks background scripts there. Better move it to e.g. ~/Developer."
+    echo "macOS often blocks background scripts there. Better move it to e.g. ~/Projects."
     echo
     ;;
 esac

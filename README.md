@@ -21,10 +21,10 @@ and the photos go to "Recently Deleted", where you can restore them for 30 days.
 
 ## First install on your iPhone
 
-1. Clone the repo, ideally into `~/Developer` (not Desktop or Documents, otherwise the
+1. Clone the repo, ideally into `~/Projects` (not Desktop or Documents, otherwise the
    automatic reinstall can't access the folder later):
    ```bash
-   mkdir -p ~/Developer && cd ~/Developer
+   mkdir -p ~/Projects && cd ~/Projects
    git clone https://github.com/LunaMooncraft/DataSwipe.git
    open DataSwipe/DataSwipe.xcodeproj
    ```
@@ -54,7 +54,7 @@ One-time setup:
    **Connect via network** checkbox there instead; newer ones do this automatically.)
 2. In Terminal:
    ```bash
-   cd ~/Developer/DataSwipe
+   cd ~/Projects/DataSwipe
    scripts/setup-auto-reinstall.sh
    ```
    The script asks for your iPhone's name and sets up a background job.
