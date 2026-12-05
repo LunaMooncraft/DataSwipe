@@ -47,9 +47,11 @@ With a free Apple ID, the app stops launching after 7 days. The script
 
 One-time setup:
 
-1. In Xcode, open **Window → Devices and Simulators**, select your iPhone and check
-   **Connect via network**. Then it also works without a cable, as long as the iPhone and the Mac
-   are on the same Wi-Fi.
+1. Connect your iPhone to the Mac with a cable once, unlock it, and open
+   **Window → Devices and Simulators** in Xcode (⇧⌘2). Once your iPhone shows up there,
+   unplug the cable. If it stays in the list with a small globe icon 🌐, it also works over Wi-Fi,
+   as long as the iPhone and the Mac are on the same network. (Older Xcode versions have a
+   **Connect via network** checkbox there instead; newer ones do this automatically.)
 2. In Terminal:
    ```bash
    cd ~/Developer/DataSwipe
